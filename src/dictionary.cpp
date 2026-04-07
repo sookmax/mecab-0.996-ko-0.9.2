@@ -204,8 +204,18 @@ bool Dictionary::assignUserDictionaryCosts(
       CHECK_DIE(n == 5) << "format error: " << line.get();
       std::string w = col[0];
       const std::string feature = col[4];
-      const int cost = calcCost(w, feature, factor,
-                                &fi, &rewriter, &property);
+      
+      // NEW: Check if custom cost is provided in column 3 (4th column, 0-indexed)
+      int cost;
+      if (strlen(col[3]) > 0) {
+        // Use custom cost from CSV if provided
+        cost = std::atoi(col[3]);
+        std::cout << "Using custom cost " << cost << " for word: " << w << std::endl;
+      } else {
+        // Calculate cost only if not provided
+        cost = calcCost(w, feature, factor, &fi, &rewriter, &property);
+      }
+
       std::string ufeature, lfeature, rfeature;
       CHECK_DIE(rewriter.rewrite(feature, &ufeature, &lfeature, &rfeature))
           << "rewrite failed: " << feature;
