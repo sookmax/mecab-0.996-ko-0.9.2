@@ -1,3 +1,8 @@
+# CHANGE LOG
+* mecab-ko-dic의 사용자 정의 사전 (nng.csv 등) 에 등록한 단어들의 cost가 제대로 반영이 안되는 버그 수정
+
+----
+
 # mecab-ko 소개
 
 [mecab-ko](https://bitbucket.org/eunjeon/mecab-ko)는 [은전한닢 프로젝트](http://eunjeon.blogspot.kr/)에서 사용하기 위한 [MeCab](http://mecab.googlecode.com/svn/trunk/mecab/doc/index.html)의 fork 프로젝트 입니다.
